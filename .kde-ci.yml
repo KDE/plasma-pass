@@ -8,7 +8,6 @@ Dependencies:
     'frameworks/ki18n': '@latest-kf6'
     'frameworks/kitemmodels': '@latest-kf6'
     'plasma/libplasma': '@latest-kf6'
-    'plasma/plasma5support': '@same'
 
 - 'on': ['Linux/Qt5', 'FreeBSD/Qt5']
   'require':

@@ -16,11 +16,6 @@ class QDBusPendingCallWatcher;
 class KJob;
 class QMimeData;
 
-namespace Plasma5Support
-{
-class DataEngineConsumer;
-}
-
 namespace PlasmaPass
 {
 class PasswordsModel;
@@ -71,14 +66,12 @@ protected:
 
 private Q_SLOTS:
     void start();
-    void onPlasmaServiceRemovePasswordResult(KJob *job);
 
 private:
     void expireSecret();
 
     void removePasswordFromClipboard(const QString &password);
     static void clearClipboard();
-    std::unique_ptr<Plasma5Support::DataEngineConsumer> mEngineConsumer;
     QString mPath;
     QString mError;
     QString mSecret;

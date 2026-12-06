@@ -46,7 +46,7 @@ target_link_libraries(plasmapass
     OATH::OATH
 )
 
-target_link_libraries(plasmapass QGpgmeQt6 Plasma::Plasma5Support Qt::Gui KF6::ConfigCore KF6::CoreAddons)
+target_link_libraries(plasmapass QGpgmeQt6 Qt::Gui KF6::ConfigCore KF6::CoreAddons)
 
 
 ########### PLUGN ###########

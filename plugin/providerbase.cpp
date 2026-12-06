@@ -15,12 +15,6 @@
 
 #include <QDBusConnection>
 
-#include <Plasma5Support/DataEngine>
-#include <Plasma5Support/DataEngineConsumer>
-#include <Plasma5Support/PluginLoader>
-#include <Plasma5Support/Service>
-#include <Plasma5Support/ServiceJob>
-
 #include <KLocalizedString>
 
 #include <chrono>
@@ -41,7 +35,6 @@ constexpr const auto SecretTimeoutUpdateInterval = 100ms;
 
 const QString klipperDBusService = QStringLiteral("org.kde.klipper");
 const QString klipperDBusPath = QStringLiteral("/klipper");
-const QString klipperDataEngine = QStringLiteral("org.kde.plasma.clipboard");
 
 }
 
@@ -234,50 +227,6 @@ void ProviderBase::removePasswordFromClipboard(const QString &password)
         qCDebug(PLASMAPASS_LOG, "Old Klipper without x-kde-passwordManagerHint support detected, will attempt to remove the password from clipboard history");
         break;
     }
-
-    if (!mEngineConsumer) {
-        mEngineConsumer = std::make_unique<Plasma5Support::DataEngineConsumer>();
-    }
-    auto engine = mEngineConsumer->dataEngine(klipperDataEngine);
-
-    // Klipper internally identifies each history entry by its SHA1 hash
-    // (see klipper/historystringitem.cpp) so we try here to obtain a service directly
-    // for the history item with our password so that we can only remove the
-    // password from the history without having to clear the entire history.
-    const auto service = engine->serviceForSource(QString::fromLatin1(QCryptographicHash::hash(password.toUtf8(), QCryptographicHash::Sha1).toBase64()));
-    if (service == nullptr) {
-        qCWarning(PLASMAPASS_LOG, "Failed to obtain PlasmaService for the password, falling back to clearClipboard()");
-        mEngineConsumer.reset();
-        clearClipboard();
-        return;
-    }
-
-    auto job = service->startOperationCall(service->operationDescription(QStringLiteral("remove")));
-
-    connect(job, &KJob::result, this, &ProviderBase::onPlasmaServiceRemovePasswordResult);
-}
-
-void ProviderBase::onPlasmaServiceRemovePasswordResult(KJob *job)
-{
-    // Disconnect from the job: Klipper's ClipboardJob is buggy and emits result() twice
-    disconnect(job, &KJob::result, this, &ProviderBase::onPlasmaServiceRemovePasswordResult);
-    QTimer::singleShot(0, this, [this]() {
-        mEngineConsumer.reset();
-    });
-    auto serviceJob = qobject_cast<Plasma5Support::ServiceJob *>(job);
-    if (serviceJob->error() != 0) {
-        qCWarning(PLASMAPASS_LOG, "ServiceJob for clipboard failed: %s", qUtf8Printable(serviceJob->errorString()));
-        clearClipboard();
-        return;
-    }
-    // If something went wrong fallback to clearing the entire clipboard
-    if (!serviceJob->result().toBool()) {
-        qCWarning(PLASMAPASS_LOG, "ServiceJob for clipboard failed internally, falling back to clearClipboard()");
-        clearClipboard();
-        return;
-    }
-
-    qCDebug(PLASMAPASS_LOG, "Successfully removed password from Klipper");
 }
 
 void ProviderBase::clearClipboard()
