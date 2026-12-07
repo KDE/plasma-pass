@@ -46,6 +46,7 @@
                 "Name[tr]": "Daniel Vrátil",
                 "Name[ug]": "Daniel Vrátil",
                 "Name[uk]": "Daniel Vrátil",
+                "Name[uz]": "Daniel Vrátil",
                 "Name[zh_CN]": "Daniel Vrátil",
                 "Name[zh_TW]": "Daniel Vrátil"
             }
@@ -94,6 +95,7 @@
         "Description[tr]": "Parolalara “pass” parola yöneticisinden erişin",
         "Description[ug]": "«pass» ئىم باشقۇرغۇچتىن كەلگەن ئىمنى زىيارەت قىلىدۇ",
         "Description[uk]": "Доступ до паролів програми для керування паролями «pass»",
+        "Description[uz]": "'pass' parollar menejeridan parollarga kiriş",
         "Description[zh_CN]": "访问来自 Plasma 密码管理器的密码",
         "Description[zh_TW]": "存取來自「Pass」密碼管理程式的密碼",
         "EnabledByDefault": true,
@@ -149,6 +151,7 @@
         "Name[tr]": "Plasma Pass",
         "Name[ug]": "Plasma ئىم",
         "Name[uk]": "Паролі Плазми",
+        "Name[uz]": "Plasma Pass",
         "Name[vi]": "Pass Plasma",
         "Name[zh_CN]": "Plasma 密码",
         "Name[zh_TW]": "Plasma Pass",
