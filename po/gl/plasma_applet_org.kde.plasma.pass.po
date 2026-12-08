@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma-pass\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-03 00:57+0000\n"
+"POT-Creation-Date: 2026-12-07 13:04+0000\n"
 "PO-Revision-Date: 2023-04-28 17:33+0200\n"
 "Last-Translator: Adrián Chaves (Gallaecio) <adrian@chaves.io>\n"
 "Language-Team: Galician <proxecto@trasno.gal>\n"
@@ -32,17 +32,17 @@ msgstr "Contrasinal dun só uso (OTP)"
 msgid "Unsupported OTP type %1"
 msgstr "Tipo de OTP incompatíbel %1"
 
-#: plugin/providerbase.cpp:74
+#: plugin/providerbase.cpp:67
 #, kde-format
 msgid "Failed to open password file: %1"
 msgstr "Non foi posíbel abrir o ficheiro de contrasinais: %1"
 
-#: plugin/providerbase.cpp:82 plugin/providerbase.cpp:104
+#: plugin/providerbase.cpp:75 plugin/providerbase.cpp:97
 #, kde-format
 msgid "Failed to decrypt password: %1"
 msgstr "Non foi posíbel descifrar o contrasinal: %1"
 
-#: plugin/providerbase.cpp:89
+#: plugin/providerbase.cpp:82
 #, kde-format
 msgid "No password found"
 msgstr "Non se atopou ningún contrasinal"

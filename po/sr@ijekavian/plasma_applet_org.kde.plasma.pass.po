@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma-pass\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-03 00:57+0000\n"
+"POT-Creation-Date: 2026-12-07 13:04+0000\n"
 "PO-Revision-Date: 2026-10-06 10:30+0200\n"
 "Last-Translator: Nemanja Hiršl <nemhirsl@gmail.com>\n"
 "Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
@@ -32,17 +32,17 @@ msgstr "Једнократна лозинка (OTP)"
 msgid "Unsupported OTP type %1"
 msgstr "Неподржан тип OTP лозинке: %1"
 
-#: plugin/providerbase.cpp:74
+#: plugin/providerbase.cpp:67
 #, kde-format
 msgid "Failed to open password file: %1"
 msgstr "Не могу да отворим фајл лозинке: %1"
 
-#: plugin/providerbase.cpp:82 plugin/providerbase.cpp:104
+#: plugin/providerbase.cpp:75 plugin/providerbase.cpp:97
 #, kde-format
 msgid "Failed to decrypt password: %1"
 msgstr "Не могу да дешифрујем лозинку: %1"
 
-#: plugin/providerbase.cpp:89
+#: plugin/providerbase.cpp:82
 #, kde-format
 msgid "No password found"
 msgstr "Није нађена ниједна лозинка"
