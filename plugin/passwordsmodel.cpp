@@ -207,11 +207,11 @@ void PasswordsModel::populateDir(const QDir &dir, Node *parent)
 {
     mWatcher.addPath(dir.absolutePath());
     auto entries = dir.entryInfoList({QStringLiteral("*.gpg")}, QDir::Files, QDir::NoSort);
-    for (const auto &entry : qAsConst(entries)) {
+    for (const auto &entry : std::as_const(entries)) {
         new Node(entry.completeBaseName(), PasswordEntry, parent);
     }
     entries = dir.entryInfoList(QDir::Dirs | QDir::NoDotAndDotDot, QDir::NoSort);
-    for (const auto &entry : qAsConst(entries)) {
+    for (const auto &entry : std::as_const(entries)) {
         auto node = new Node(entry.fileName(), FolderEntry, parent);
         populateDir(entry.absoluteFilePath(), node);
     }
